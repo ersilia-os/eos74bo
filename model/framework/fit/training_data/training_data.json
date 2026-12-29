@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos74bo",
+  "slug": "ncats-solubility",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "partial",
+  "caveat": "Public subset only: 2,456 compounds that NCATS deposited in PubChem. The model was trained on 17,767 in-house ones; which of them are in this file is not known. A 1 means low solubility.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "public_only",
+  "n_trained": 17767,
+  "data_match": "close",
+  "endpoints": [
+    {
+      "name": "sol_proba",
+      "status": "extracted",
+      "file": "data/sol_proba.csv",
+      "n_rows": 2456,
+      "n_positives": 1400,
+      "label_type": "binary",
+      "label_rule": "1 = low solubility, below 10 ug/mL; 0 = moderate or high (the authors' class)",
+      "n_excluded": 0,
+      "n_dropped": 76,
+      "n_unparseable_smiles": 0,
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1645848/CSV",
+      "data_license": "CC0-1.0",
+      "data_license_source": "https://opendata.ncats.nih.gov/",
+      "data_license_basis": "database-terms",
+      "evidence": "Chemprop arguments of the checkpoint: train_data_size 17767. The output is the probability of low solubility, class 1 of the authors. All 2,456 labels equal the class in the deposit (checked 2026-12-28).",
+      "note": "PubChem AID 1645848. The 76 inconclusive compounds have no class and are left out. PubChem's Active means the opposite: 10 ug/mL or more. The October file had PubChem's Active as 1, so all its labels were inverted. One compound was measured twice, with different classes; both rows are kept.",
+      "source_key": "class in the column Analysis Comment",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
